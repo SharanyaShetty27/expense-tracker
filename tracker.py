@@ -18,6 +18,42 @@ def save_expenses(expenses):
         json.dump(expenses, file, indent=4)
 
 
+def add_expense(expenses):
+    try:
+        amount = float(input("Enter amount: "))
+        if amount <= 0:
+            print("Amount must be greater than zero.")
+            return
+    except ValueError:
+        print("Invalid amount. Please enter a number.")
+        return
+
+    category = input("Enter category (e.g., Food, Transport, Bills): ").strip().title()
+    if not category:
+        category = "Uncategorized"
+
+    description = input("Enter description: ").strip()
+    date_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    expenses.append({
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "date": date_str
+    })
+    save_expenses(expenses)
+    print("Expense added successfully!")
+
+
+def list_expenses(expenses):
+    if not expenses:
+        print("\nNo expenses recorded yet.")
+        return
+
+    print("\n--- All Expenses ---")
+    for idx, item in enumerate(expenses, start=1):
+        print(f"{idx}. [{item['date']}] {item['category']}: ₹{item['amount']:.2f} - {item['description']}")
+
 
 
 
