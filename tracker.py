@@ -55,12 +55,19 @@ def list_expenses(expenses):
         print(f"{idx}. [{item['date']}] {item['category']}: ₹{item['amount']:.2f} - {item['description']}")
 
 
+def total_by_category(expenses):
+    if not expenses:
+        print("\nNo expenses recorded yet.")
+        return
 
+    totals = {}
+    for item in expenses:
+        cat = item["category"]
+        totals[cat] = totals.get(cat, 0) + item["amount"]
 
-
-
-
-
+    print("\n--- Total by Category ---")
+    for cat, total in totals.items():
+        print(f"{cat}: ₹{total:.2f}")
 
 
 def main():
